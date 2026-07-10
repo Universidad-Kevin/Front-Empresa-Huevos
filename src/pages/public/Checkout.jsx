@@ -4,6 +4,7 @@ import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
 import api from '../../services/api';
+import CulqiCheckout from '../../components/CulqiCheckout';
 
 const METODOS_PAGO = [
   {
@@ -37,7 +38,7 @@ const METODOS_PAGO = [
   {
     id: 'tarjeta',
     label: 'Tarjeta de crédito / débito',
-    descripcion: 'Un asesor te contactará para procesar el cobro.',
+    descripcion: 'Pago seguro e inmediato con Culqi.',
     icono: '💳',
     requiereVoucher: false,
   },
@@ -84,6 +85,7 @@ function Checkout() {
   const [error, setError] = useState('');
   const [voucherFile, setVoucherFile] = useState(null);
   const [voucherPreview, setVoucherPreview] = useState(null);
+  const [pedidoCreado, setPedidoCreado] = useState(null); // pedido ya creado, esperando pago con Culqi
 
   // Cupón
   const [cuponCodigo, setCuponCodigo] = useState('');
@@ -117,6 +119,7 @@ function Checkout() {
     setVoucherFile(null);
     setVoucherPreview(null);
     if (fileRef.current) fileRef.current.value = '';
+    setPedidoCreado(null);
   }, [metodoPago]);
 
   if (!user || user.rol === 'admin' || user.rol === 'mayorista') return null;
@@ -222,6 +225,12 @@ function Checkout() {
         // El comprobante es opcional; no bloquea el flujo
       }
 
+      // Tarjeta: el pedido queda pendiente hasta completar el pago con Culqi.
+      if (metodoPago === 'tarjeta') {
+        setPedidoCreado(data.data);
+        return;
+      }
+
       clearCart();
       navigate(`/mis-pedidos/${pedidoId}`, { state: { pedido: data.data, nuevo: true } });
     } catch (err) {
@@ -230,6 +239,11 @@ function Checkout() {
       setLoading(false);
       submittingRef.current = false;
     }
+  };
+
+  const handleCulqiSuccess = () => {
+    clearCart();
+    navigate(`/mis-pedidos/${pedidoCreado.id}`, { state: { pedido: pedidoCreado, nuevo: true } });
   };
 
   return (
@@ -375,9 +389,9 @@ function Checkout() {
                 </Alert>
               )}
 
-              {metodoPago === 'tarjeta' && (
-                <Alert variant="warning" className="mt-3 mb-0">
-                  Un asesor se pondrá en contacto contigo para procesar el pago con tarjeta de forma segura.
+              {metodoPago === 'tarjeta' && !pedidoCreado && (
+                <Alert variant="info" className="mt-3 mb-0">
+                  Al confirmar el pedido se abrirá el pago seguro con tarjeta (Culqi).
                 </Alert>
               )}
 
@@ -573,26 +587,42 @@ function Checkout() {
                 </div>
               </div>
 
-              <Button
-                variant="success"
-                size="lg"
-                className="w-100"
-                onClick={handleConfirmar}
-                disabled={
-                  cartItems.length === 0 ||
-                  loading ||
-                  (metodoActual?.requiereVoucher && !voucherFile) ||
-                  !dirCalle.trim() ||
-                  !dirDistrito.trim()
-                }
-              >
-                {loading
-                  ? <><Spinner size="sm" className="me-2" />Procesando...</>
-                  : 'Confirmar Pedido'}
-              </Button>
-              <p className="text-muted text-center mt-2 small">
-                Al confirmar aceptas nuestros términos y condiciones.
-              </p>
+              {metodoPago === 'tarjeta' && pedidoCreado ? (
+                <>
+                  <Alert variant="success" className="mb-3 py-2">
+                    Pedido #{pedidoCreado.id} creado. Completa el pago para confirmarlo.
+                  </Alert>
+                  <CulqiCheckout
+                    pedidoId={pedidoCreado.id}
+                    total={totalConDescuento}
+                    onSuccess={handleCulqiSuccess}
+                    onError={(msg) => setError(msg)}
+                  />
+                </>
+              ) : (
+                <>
+                  <Button
+                    variant="success"
+                    size="lg"
+                    className="w-100"
+                    onClick={handleConfirmar}
+                    disabled={
+                      cartItems.length === 0 ||
+                      loading ||
+                      (metodoActual?.requiereVoucher && !voucherFile) ||
+                      !dirCalle.trim() ||
+                      !dirDistrito.trim()
+                    }
+                  >
+                    {loading
+                      ? <><Spinner size="sm" className="me-2" />Procesando...</>
+                      : metodoPago === 'tarjeta' ? 'Continuar al pago' : 'Confirmar Pedido'}
+                  </Button>
+                  <p className="text-muted text-center mt-2 small">
+                    Al confirmar aceptas nuestros términos y condiciones.
+                  </p>
+                </>
+              )}
             </Card.Body>
           </Card>
         </Col>
