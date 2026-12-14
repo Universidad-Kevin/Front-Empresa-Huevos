@@ -95,7 +95,7 @@ function Home() {
                 style={{ width: '194px', height: '93px', objectFit: 'contain' }}
                 alt="camion" className="me-3" />
               <div className="text-start">
-                <h6 style={{ color: '#23501E', fontWeight: 'bold', marginBottom: '12px' }}>{'>'} 24 horas</h6>
+                <h2 className="h6" style={{ color: '#23501E', fontWeight: 'bold', marginBottom: '12px' }}>{'>'} 24 horas</h2>
                 <p style={{ color: '#23501E', margin: 4, lineHeight: '1.2' }}>a tu hogar <br /> o local</p>
               </div>
             </Col>
@@ -104,9 +104,9 @@ function Home() {
                 style={{ width: '214px', height: '167px', objectFit: 'contain' }}
                 alt="organico" className="me-3" />
               <div className="text-start">
-                <h6 style={{ color: '#23501E', fontWeight: 'bold', marginBottom: '4px' }}>
+                <h2 className="h6" style={{ color: '#23501E', fontWeight: 'bold', marginBottom: '4px' }}>
                   {totalProductos !== null ? `+ ${totalProductos}` : ' '}
-                </h6>
+                </h2>
                 <p style={{ color: '#23501E', margin: 0, lineHeight: '1.2' }}>productos orgánicos</p>
               </div>
             </Col>
@@ -115,7 +115,7 @@ function Home() {
                 style={{ width: '140px', height: '140px', objectFit: 'contain' }}
                 alt="sin quimicos" className="me-3" />
               <div className="text-start">
-                <h6 style={{ color: '#23501E', fontWeight: 'bold', marginBottom: '4px' }}>0%</h6>
+                <h2 className="h6" style={{ color: '#23501E', fontWeight: 'bold', marginBottom: '4px' }}>0%</h2>
                 <p style={{ color: '#23501E', margin: 0, lineHeight: '1.2' }}>químicos</p>
               </div>
             </Col>
@@ -124,7 +124,7 @@ function Home() {
                 style={{ width: '149px', height: '149px', objectFit: 'contain' }}
                 alt="saludables" className="me-3" />
               <div className="text-start">
-                <h6 style={{ color: '#23501E', fontWeight: 'bold', marginBottom: '4px' }}>100%</h6>
+                <h2 className="h6" style={{ color: '#23501E', fontWeight: 'bold', marginBottom: '4px' }}>100%</h2>
                 <p style={{ color: '#23501E', margin: 0, lineHeight: '1.2' }}>saludables</p>
               </div>
             </Col>
@@ -145,7 +145,7 @@ function Home() {
             <Col lg={5} className="mb-4 d-flex">
               <div style={{ backgroundColor: '#2D5A27', borderRadius: '40px' }} className="p-4 w-100 h-100 d-flex align-items-center justify-content-between">
                 <div className="pe-3">
-                  <h4 style={{ color: '#ffffff' }}>Compromiso <br />100% orgánico</h4>
+                  <h3 className="h4" style={{ color: '#ffffff' }}>Compromiso <br />100% orgánico</h3>
                   <p className="text-white mb-0">Todos nuestros productos crecen sin pesticidas ni fertilizantes químicos, protegiendo tanto tu salud como el equilibrio del ecosistema.</p>
                 </div>
                 <img src="/images/image-9.webp"
@@ -157,7 +157,7 @@ function Home() {
             <Col lg={7} className="mb-4 d-flex flex-column gap-3">
               <div style={{ backgroundColor: '#CCEACF', borderRadius: '40px' }} className="p-4 w-100 d-flex align-items-center justify-content-between">
                 <div className="pe-3">
-                  <h4 style={{ color: '#000000' }}>Trazabilidad de confianza</h4>
+                  <h3 className="h4" style={{ color: '#000000' }}>Trazabilidad de confianza</h3>
                   <p className="text-black mb-0">Al ser productores directos, cada producto que llega a tu mesa ha sido supervisado por nosotros desde su origen, asegurando una frescura que no encontrarás en ningún supermercado.</p>
                 </div>
                 <img src="/images/image-_19_-1.webp"
@@ -167,7 +167,7 @@ function Home() {
               <div className="d-flex gap-3 flex-column flex-sm-row h-100">
                 <div style={{ backgroundColor: '#2D5A27', borderRadius: '40px' }} className="p-4 w-100 d-flex align-items-center justify-content-between">
                   <div className="pe-2">
-                    <h5 style={{ color: '#ffffff', margin: 0 }}>Apoyo al consumo local y responsable</h5>
+                    <h4 className="h5" style={{ color: '#ffffff', margin: 0 }}>Apoyo al consumo local y responsable</h4>
                   </div>
                   <img src="/images/pngegg-consumo-1.webp"
                     style={{ width: '80px', height: '80px', objectFit: 'contain' }}
@@ -175,7 +175,7 @@ function Home() {
                 </div>
                 <div style={{ backgroundColor: '#2D5A27', borderRadius: '40px' }} className="p-4 w-100 d-flex align-items-center justify-content-between">
                   <div className="pe-2">
-                    <h5 style={{ color: '#ffffff', margin: 0 }}>Atención personalizada</h5>
+                    <h4 className="h5" style={{ color: '#ffffff', margin: 0 }}>Atención personalizada</h4>
                   </div>
                   <img src="/images/pngwing.atencion-1.webp"
                     style={{ width: '80px', height: '80px', objectFit: 'contain' }}
@@ -196,7 +196,7 @@ function Home() {
               <h2 style={{ color: '#23501E' }} className="fw-bold mb-0">Lo Mejor De CampOrganic</h2>
             </Col>
             <Col xs="auto">
-              <Button as={Link} to="/productos" variant="outline-success" size="sm">
+              <Button as={Link} to="/productos" variant="outline-success" size="sm" className="btn-home-verproductos">
                 Ver todos →
               </Button>
             </Col>
@@ -222,6 +222,7 @@ function Home() {
                         <Card.Img
                           variant="top"
                           src={producto.imagen || '/images/placeholder.jpg'}
+                          alt={producto.nombre}
                           style={{ height: '200px', objectFit: 'cover' }}
                           onError={e => { if (!e.target.src.endsWith('/images/placeholder.jpg')) e.target.src = '/images/placeholder.jpg' }}
                         />
@@ -240,12 +241,12 @@ function Home() {
                         <div className="mb-1">
                           <Badge bg="secondary" className="text-capitalize">{producto.categoria}</Badge>
                         </div>
-                        <Card.Title className="mt-2">{producto.nombre}</Card.Title>
+                        <Card.Title as="h3" className="mt-2">{producto.nombre}</Card.Title>
                         <Card.Text className="flex-grow-1 text-muted small">
                           {producto.descripcion}
                         </Card.Text>
                         <div className="mt-auto">
-                          <h5 className="text-success">S/.{parseFloat(producto.precio).toFixed(2)}</h5>
+                          <p className="h5 text-success mb-2">S/.{parseFloat(producto.precio).toFixed(2)}</p>
                           <div className="d-flex gap-2">
                             <Button
                               as={Link}

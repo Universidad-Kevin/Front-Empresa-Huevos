@@ -341,6 +341,18 @@ footer {
   color: #fff !important;
 }
 
+.btn-home-verproductos.btn-home-verproductos {
+  color: var(--bs-success-text-emphasis);
+  border-color: var(--bs-success);
+}
+
+.btn-home-verproductos.btn-home-verproductos:hover,
+.btn-home-verproductos.btn-home-verproductos:active {
+  background-color: var(--bs-success);
+  border-color: var(--bs-success);
+  color: #fff;
+}
+
 /* Estilos para el scrollbar personalizado */
 ::-webkit-scrollbar {
   width: 8px;
